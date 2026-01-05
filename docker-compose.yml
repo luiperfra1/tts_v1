@@ -1,0 +1,21 @@
+services:
+  espeak:
+    build: ./services/espeak
+    container_name: tts_espeak
+    volumes:
+      - ./outputs:/outputs
+
+  piper:
+    build: ./services/piper
+    container_name: tts_piper
+    volumes:
+      - ./voices:/voices
+      - ./outputs:/outputs
+
+  coqui:
+    image: ghcr.io/coqui-ai/tts-cpu:latest
+    container_name: tts_coqui
+    volumes:
+      - ./outputs:/outputs
+      - ./voices:/voices
+    command: ["bash", "-lc", "sleep infinity"]
